@@ -667,7 +667,102 @@ Esta es la página principal una vez hemos accedido. Lo primero que vamos a hace
 
 Comenzamos a crear nuestro volumen. Para ellos pinchamos en Volumes.
  
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/33a79eb8-5a14-4acd-98a4-8ca3bb38ccbc)
+
  
 Aparecerán los tres discos que tenemos conectados en nuestra máquina.
+ 
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/7f5ad837-3f83-4ffd-9c47-b77326c9cdab)
 
+En este caso pincharemos en /dev/sdc y vamos a crear una partición
+ 
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/403e5a2b-57dd-4380-8844-1a7bb74e1bec)
 
+En Partition Type lo dejamos en Physical volumen y pinchamos en créate. Se creará una partición.
+
+ 
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/43c2142a-35d3-4078-8742-8a31fb0216cc)
+
+Ahora pinchamos en “Add volume” y crearemos un nuevo volumen. Pinchamos en “Add volumen group”.
+ 
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/4c2da453-6cf3-4d6b-8b65-d13f36793a9c)
+
+Ahora en Add volumen crearemos un Volume o LUN. Habrá que poner un nombre al volumen, una descripción, el tamaño del volumen y el tipo de volumen que lo dejaremos en block (iSCSI, FC, etc) para que se pueda utilizar en un W10. Pinchamos en create.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/019c9f86-0241-4e63-8885-7307e5f186b1)
+
+Ahora pinchamos en Service para habilitar el sistema SAN. Para ello habilitaremos iSCSI Targetr que aparecé en la lista de servicio y lo ponemos en marcha.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/07456c98-ba82-48d0-80af-522479a1ae6b)
+
+Una vez habilitado el sistema SAN volvemos a Volumes y pinchamos en iSCSI Targets y pinchamos en add. Nos aparecerá una nueva conexión.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/fc4c8a5a-cbca-4e8c-97d1-27a0b4109564)
+
+En LUN Mapping agregaremos nuestro volumen al target. Y pincharemos en map
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/e3acf897-a2ed-4931-9710-2930c6588ad0)
+
+En Network ACL ponemos nuestra red en “Allow”.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/06101453-0808-4c6d-bb63-ced067b68f99)
+
+Ahora nos iremos a nuestro W10 e iniciaremos iSCSI. 
+
+Nos vamos a Deteccion>Detectar nuevo portal…>General
+
+Cambiamos el Adaptador local a “Iniciador iSCSI de Microsoft”
+
+IP de iniciador a nuestra IP, en mi caso sería la 192.168.1.93 y aceptamos.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/59d262b4-43ec-4172-ba05-40170c9a595f)
+
+En detectar portal… ponemos la dirección IP de nuestro servidor de openfiler.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/3c379d7b-7f42-444a-bf33-4af4f6780603)
+
+Nos aparecerá un nuevo destino detectado pero Inactivo. Para crear la conexión nos vamos a conectar>opciones avanzadas y cambiamos lo siguiente:
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/c635abc8-2750-4c87-8e53-4fbb9dfb1522)
+
+Siguiendo los pasos correctamente nos aparecerá como conectado.
+
+Una vez hemos conseguido hacer la conexión, si nos metemos en nuestro administrador de discos lo primero que nos aparecerá es que tenemos una nueva unidad conectada y si queremos conectarla.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/33060190-dd39-47cb-b714-72dbdf9a139d)
+
+Una vez aceptamos, formateamos el disco, le asignamos una letra de unidad y un nombre y aquí tenemos nuestro disco con openfiler.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/aee410ee-5e68-4e69-b810-5c32c3d37921)
+
+Ahora conectaremos un disco de openfiler a Ubuntu.
+
+Para ello instalaremos en el cliente Ubuntu el servicio de iscsi.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/4a4d8df5-3067-438d-b146-0362ec7e4f3c)
+
+Iniciaremos el servicio iscsi.
+ 
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/f2fc486d-5f5a-4946-9447-92b788cbdf88)
+
+Ahora descubriremos el recurso.
+ 
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/1dbd2ac2-d306-4746-aef8-45107c3913cd)
+
+Una vez lo hemos descubierto, haremos la conexión.
+ 
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/c6533d3d-67ad-4a42-ab4f-a64bc912c981)
+
+Como vemos hemos conseguido conectarnos.
+
+Si hacemos un fdisk -l podemos comprobar que hay un nuevo disco en nuestro sistema.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/7a4fdaba-1d6e-46d6-a122-c55bbad5619f)
+
+Ahora formateamos el disco.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/d40b27a2-e84c-4562-8356-95a956b8e072)
+
+Por último, si accedemos a nuestros archivos y pinchamos en “otras ubicaciones” nos aparecerá el disco de openfiler.
+
+![image](https://github.com/javierponcegarcia/SEG/assets/117440378/7fec06ce-bec4-4155-997e-d58dd265bda1)
